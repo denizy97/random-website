@@ -1,0 +1,100 @@
+:root {
+  --bg: #f4f1ea;
+  --ink: #1b1a17;
+  --muted: #6b665c;
+  --accent: #d6411e;
+  --line: #d9d3c6;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151412;
+    --ink: #f1ede4;
+    --muted: #9b958a;
+    --accent: #ff6a43;
+    --line: #34312c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  flex: 1;
+  width: min(36rem, 100% - 3rem);
+  margin: 0 auto;
+  padding: 12vh 0 4rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(3rem, 12vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.lede { margin: 0 0 2.5rem; color: var(--muted); font-size: 1.1rem; }
+
+button, .primary {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 650;
+}
+
+button:disabled { opacity: 0.5; cursor: progress; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+#go { font-size: 1.15rem; padding: 0.95rem 1.8rem; }
+
+.status { min-height: 1.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.result {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.label { margin: 0; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.host { margin: 0.2rem 0 0.6rem; font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 700; overflow-wrap: anywhere; }
+.warning { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.95rem; }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.link {
+  border: 0;
+  padding: 0;
+  margin-top: 1rem;
+  border-radius: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.auto { display: flex; gap: 0.5rem; align-items: center; margin-top: 2.5rem; color: var(--muted); font-size: 0.95rem; }
+.auto input { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+
+footer { padding: 1.5rem; text-align: center; font-size: 0.85rem; }
+footer a { color: var(--muted); }

@@ -1,0 +1,15 @@
+{
+  "_note": "Starting list of domain-parking services. Verify and extend it: whenever you land on a parked page, look up its nameservers / IPs and add them here. Nameserver entries match the server itself or any subdomain of it (\"bodis.com\" matches \"ns1.bodis.com\").",
+  "nameservers": [
+    "above.com",
+    "afternic.com",
+    "bodis.com",
+    "dan.com",
+    "hugedomains.com",
+    "parkingcrew.net",
+    "parklogic.com",
+    "sedoparking.com",
+    "voodoo.com"
+  ],
+  "ips": []
+}
