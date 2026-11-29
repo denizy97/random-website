@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Website</title>
+  <meta name="description" content="Visit a truly random website. Every registered domain has the same chance.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Random<br>Website</h1>
+    <p class="lede">Every registered domain gets exactly the same chance.</p>
+
+    <button id="go" class="primary" type="button">Take me somewhere</button>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden>
+      <p class="label">Next stop</p>
+      <p id="host" class="host"></p>
+      <p class="warning">This is a random, unvetted website. It could be anything.</p>
+      <div class="actions">
+        <a id="visit" class="primary" target="_blank" rel="noopener noreferrer">Visit →</a>
+        <button id="again" type="button">Another one</button>
+      </div>
+      <button id="report" class="link" type="button">Report this site</button>
+    </section>
+
+    <label class="auto">
+      <input id="auto" type="checkbox">
+      Skip this step and go straight there
+    </label>
+  </main>
+
+  <footer>
+    <a href="https://github.com/denizy97/random-website">How it works</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
