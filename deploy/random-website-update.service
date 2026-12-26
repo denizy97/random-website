@@ -1,0 +1,20 @@
+[Unit]
+Description=Download zone files and rebuild the domain list
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=randomweb
+WorkingDirectory=/opt/random-website
+Environment=RW_DATA_DIR=/var/lib/random-website PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/random-website/czds.env
+ExecStart=/bin/bash deploy/update.sh
+# Keep the site responsive during the build.
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/random-website

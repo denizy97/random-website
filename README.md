@@ -34,6 +34,7 @@ scripts/build_db.py       zone files -> data/domains.sqlite
 scripts/moderate.py       blocklist and user reports
 scripts/demo_db.py        tiny demo list, to try it without CZDS access
 config/parking.json       parking nameservers / IPs
+deploy/                   server setup, see deploy/README.md
 ```
 
 ## Running locally
@@ -57,7 +58,7 @@ python scripts/czds_download.py           # all zones you have access to
 python scripts/build_db.py --sort-mem 2G  # builds and swaps in data/domains.sqlite
 ```
 
-Run both weekly (e.g. with cron). The download keeps the previous copy of any zone
+Run both weekly (`deploy/` sets this up on a server). The download keeps the previous copy of any zone
 that fails, and the build refuses to replace the list if it shrank by more than half
 (override with `--force`). The API picks up a rebuilt list without restarting.
 

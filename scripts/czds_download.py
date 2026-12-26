@@ -54,6 +54,16 @@ def download(session: requests.Session, url: str, dest: Path) -> int:
     return size
 
 
+def tld_from_link(url: str) -> str:
+    return url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".zone").lower()
+
+
+def lapsed_zones(out: Path, links: list[str]) -> list[str]:
+    """TLDs we have an old copy of but can no longer download (access expired)."""
+    have = {p.name.removesuffix(".zone.gz") for p in out.glob("*.zone.gz")}
+    return sorted(have - {tld_from_link(url) for url in links})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=common.ZONES_DIR)
@@ -77,10 +87,12 @@ def main():
     r.raise_for_status()
     links = r.json()
     print(f"Access to {len(links)} zone files.")
+    if lapsed := lapsed_zones(args.out, links):
+        print(f"No access anymore, using the old copy (check CZDS): {', '.join(lapsed)}")
 
     failed = []
     for url in links:
-        tld = url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".zone").lower()
+        tld = tld_from_link(url)
         if only and tld not in only:
             continue
         dest = args.out / f"{tld}.zone.gz"

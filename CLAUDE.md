@@ -37,7 +37,7 @@ checks, redraw. Rejection sampling stays uniform over everything that passes.
   rejecting them would bias the choice.
 - **Pick the first good domain in server order**, never the fastest to resolve.
 - **Stack:** Python (FastAPI + SQLite), plain HTML/JS frontend, no framework.
-  **No Docker**; deployment is not decided yet (a small VPS was suggested).
+  **No Docker**; deployed on a small Hetzner VPS with systemd and Caddy (`deploy/`).
 
 ## Working on it
 
@@ -49,7 +49,7 @@ checks, redraw. Rejection sampling stays uniform over everything that passes.
 
 ## Next steps
 
-1. Once CZDS approvals arrive: run the downloader and build on real data; check
-   timing and disk use for .com.
+1. CZDS approvals arrived (Dec 2026): run the downloader and build on real data on
+   the server; check timing and disk use for .com.
 2. Extend the parking list from real parked pages that slip through.
-3. Choose hosting and set up a weekly download + build (cron).
+3. Order the Hetzner server, run `deploy/setup.sh`, add a domain name.

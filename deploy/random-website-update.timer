@@ -1,0 +1,9 @@
+[Unit]
+Description=Rebuild the domain list every week
+
+[Timer]
+OnCalendar=Sun *-*-* 03:17
+Persistent=true
+
+[Install]
+WantedBy=timers.target

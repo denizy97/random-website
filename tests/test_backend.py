@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from backend import common
 from backend.app import RateLimiter, create_app
 from scripts.build_db import build, parse_ns_records
+from scripts.czds_download import lapsed_zones
 
 ZONE = """\
 $ORIGIN com.
@@ -66,6 +67,13 @@ def test_build_refuses_to_shrink_a_lot(tmp_path):
     assert len(names(out)) == 10  # old list kept
     build(tmp_path / "zones", out, force=True)
     assert len(names(out)) == 1
+
+
+def test_lapsed_zones(tmp_path):
+    for tld in ("com", "org"):
+        write_zone(tmp_path, tld, "")
+    links = ["https://czds-api.icann.org/czds/downloads/com.zone"]
+    assert lapsed_zones(tmp_path, links) == ["org"]
 
 
 @pytest.fixture
